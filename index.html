@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#08111f">
+<title>Audio EQ Studio PRO</title>
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="logo">♫</div>
+    <div>
+      <h1>Audio EQ Studio <b>PRO</b></h1>
+      <p>ANDROID OFFLINE • AUDIO DSP</p>
+    </div>
+  </header>
+
+  <section class="status">
+    <span class="dot" id="dot"></span>
+    <div>
+      <strong id="statusTitle">พร้อมใช้งาน (Offline)</strong>
+      <small id="statusText">เลือกไฟล์เสียงจากเครื่องเพื่อเริ่มปรับ EQ</small>
+    </div>
+  </section>
+
+  <section class="source">
+    <label class="fileButton">เลือกไฟล์เสียง (MP3 / WAV / M4A)
+      <input id="audioFile" type="file" accept="audio/*">
+    </label>
+    <div id="fileName">ยังไม่ได้เลือกไฟล์</div>
+    <audio id="player" controls playsinline></audio>
+  </section>
+
+  <section class="eq">
+    <div class="sectionTitle">10-Band Equalizer</div>
+    <div id="bands" class="bands"></div>
+    <div class="master">
+      <label for="volume">Master Volume <output id="volumeOut">100%</output></label>
+      <input id="volume" type="range" min="0" max="150" value="100">
+    </div>
+  </section>
+
+  <section class="enhance">
+    <label class="toggle">
+      <span>
+        <b>Clarity / Limiter</b>
+        <small>เพิ่มความชัดและควบคุมพีค</small>
+      </span>
+      <input id="clarity" type="checkbox" checked>
+    </label>
+  </section>
+
+  <section class="presets">
+    <div class="sectionTitle">Sound Presets</div>
+    <div class="presetGrid">
+      <button type="button" data-preset="flat">ปกติ</button>
+      <button type="button" data-preset="bass">Bass</button>
+      <button type="button" data-preset="vocal">Vocal</button>
+      <button type="button" data-preset="pop">Pop</button>
+      <button type="button" data-preset="rock">Rock</button>
+      <button type="button" data-preset="jazz">Jazz</button>
+    </div>
+    <button type="button" id="reset" class="reset">รีเซ็ตทั้งหมด</button>
+  </section>
+
+  <footer>โหมดแอป Offline สำหรับไฟล์เสียงในเครื่อง (Android WebView ไม่รองรับการดักจับเสียงจากแอปอื่น เช่น YouTube หรือ Spotify)</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
